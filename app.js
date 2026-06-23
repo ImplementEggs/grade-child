@@ -1774,20 +1774,18 @@ const DATA = {
 };
 
 const PERCENTILES = [3, 10, 25, 50, 75, 90, 97];
-const today = new Date().toISOString().slice(0, 10);
-document.querySelector("#measure-date").value = today;
 
 document.querySelector("#growth-form").addEventListener("submit", (event) => {
   event.preventDefault();
-  const birth = new Date(document.querySelector("#birth-date").value);
-  const measured = new Date(document.querySelector("#measure-date").value);
+  const years = Number(document.querySelector("#age-years").value);
+  const remainingMonths = Number(document.querySelector("#age-months").value);
   const sex = document.querySelector("input[name='sex']:checked").value;
   const weight = Number(document.querySelector("#weight").value);
   const height = Number(document.querySelector("#height").value);
-  const months = ageInMonths(birth, measured);
+  const months = ageInMonths(years, remainingMonths);
 
   if (!Number.isFinite(months) || months < 0 || months > 81) {
-    renderError("目前支持 0 到 6岁9个月宝宝的估算，请检查出生日期和测量日期。");
+    renderError("目前支持 0 到 6岁9个月宝宝的估算，请检查年龄输入。");
     return;
   }
 
@@ -1796,9 +1794,11 @@ document.querySelector("#growth-form").addEventListener("submit", (event) => {
   renderResult(months, weightPercentile, heightPercentile);
 });
 
-function ageInMonths(birth, measured) {
-  const days = (measured - birth) / 86400000;
-  return days / 30.4375;
+function ageInMonths(years, months) {
+  if (!Number.isInteger(years) || !Number.isInteger(months) || months < 0 || months > 11) {
+    return Number.NaN;
+  }
+  return years * 12 + months;
 }
 
 function interpolateRows(rows, months) {
@@ -1827,12 +1827,18 @@ function estimatePercentile(rows, months, value) {
 }
 
 function renderResult(months, weightPercentile, heightPercentile) {
-  const fullMonths = Math.floor(months);
-  const extraDays = Math.round((months - fullMonths) * 30.4375);
-  document.querySelector("#age-text").textContent = `${fullMonths}个月${extraDays}天`;
+  document.querySelector("#age-text").textContent = formatAge(months);
   setMetric("weight", weightPercentile);
   setMetric("height", heightPercentile);
   document.querySelector("#summary").textContent = buildSummary(weightPercentile, heightPercentile);
+}
+
+function formatAge(months) {
+  const years = Math.floor(months / 12);
+  const remainingMonths = months % 12;
+  if (years === 0) return `${remainingMonths}个月`;
+  if (remainingMonths === 0) return `${years}岁`;
+  return `${years}岁${remainingMonths}个月`;
 }
 
 function setMetric(name, percentile) {

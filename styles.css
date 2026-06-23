@@ -79,6 +79,12 @@ fieldset {
   margin: 0 0 18px;
 }
 
+.age-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
 label span,
 legend {
   display: block;
@@ -214,7 +220,8 @@ button:hover {
   }
 
   .grid,
-  .metrics {
+  .metrics,
+  .age-inputs {
     grid-template-columns: 1fr;
   }
 }

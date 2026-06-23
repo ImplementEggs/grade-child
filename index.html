@@ -12,21 +12,23 @@
         <div>
           <p class="eyebrow">grade-child</p>
           <h1>宝宝生长曲线百分位</h1>
-          <p class="lead">输入生日、性别、身高和体重，快速估算宝宝当前的位置，并得到一段温柔但不夸张的成长总结。</p>
+          <p class="lead">输入年龄、性别、身高和体重，快速估算宝宝当前的位置，并得到一段温柔但不夸张的成长总结。</p>
         </div>
       </section>
 
       <section class="grid">
         <form class="panel form" id="growth-form">
-          <label>
-            <span>出生日期</span>
-            <input id="birth-date" type="date" required />
-          </label>
+          <div class="age-inputs">
+            <label>
+              <span>年龄 岁</span>
+              <input id="age-years" type="number" min="0" max="6" step="1" placeholder="例如 0" required />
+            </label>
 
-          <label>
-            <span>测量日期</span>
-            <input id="measure-date" type="date" required />
-          </label>
+            <label>
+              <span>年龄 月</span>
+              <input id="age-months" type="number" min="0" max="11" step="1" placeholder="例如 10" required />
+            </label>
+          </div>
 
           <fieldset>
             <legend>性别</legend>
