@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>grade-child 宝宝生长曲线</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="panel intro">
+        <div>
+          <p class="eyebrow">grade-child</p>
+          <h1>宝宝生长曲线百分位</h1>
+          <p class="lead">输入生日、性别、身高和体重，快速估算宝宝当前的位置，并得到一段温柔但不夸张的成长总结。</p>
+        </div>
+      </section>
+
+      <section class="grid">
+        <form class="panel form" id="growth-form">
+          <label>
+            <span>出生日期</span>
+            <input id="birth-date" type="date" required />
+          </label>
+
+          <label>
+            <span>测量日期</span>
+            <input id="measure-date" type="date" required />
+          </label>
+
+          <fieldset>
+            <legend>性别</legend>
+            <label class="radio"><input type="radio" name="sex" value="girl" checked /> 女宝宝</label>
+            <label class="radio"><input type="radio" name="sex" value="boy" /> 男宝宝</label>
+          </fieldset>
+
+          <label>
+            <span>体重 kg</span>
+            <input id="weight" type="number" min="1" max="40" step="0.1" placeholder="例如 8.6" required />
+          </label>
+
+          <label>
+            <span>身高 cm</span>
+            <input id="height" type="number" min="30" max="130" step="0.1" placeholder="例如 72.5" required />
+          </label>
+
+          <button type="submit">分析生长曲线</button>
+        </form>
+
+        <section class="panel result" aria-live="polite">
+          <div class="age" id="age-text">等待输入</div>
+          <div class="metrics">
+            <article>
+              <span>体重百分位</span>
+              <strong id="weight-percentile">--</strong>
+              <div class="bar"><i id="weight-bar"></i></div>
+            </article>
+            <article>
+              <span>身高百分位</span>
+              <strong id="height-percentile">--</strong>
+              <div class="bar"><i id="height-bar"></i></div>
+            </article>
+          </div>
+          <p class="summary" id="summary">填写信息后，这里会出现宝宝的成长总结。</p>
+          <p class="note">百分位代表同月龄同性别宝宝中的相对位置。一次测量不代表全部，连续趋势更重要。</p>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
